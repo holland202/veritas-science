@@ -19,5 +19,9 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e . pytest
       - run: python -m pytest -q
+      - name: Research-skill copies match their pinned source (and the check can fail)
+        run: |
+          python tools/skills/check_copy.py
+          python tools/skills/check_copy.py --selftest
       - name: README quick start runs (python -m veritas demo)
         run: python -m veritas demo --out "$RUNNER_TEMP/run"
